@@ -42,6 +42,13 @@ This project answers two business questions with SQL:
 - **Budget vs Actual:** how far do actual sales deviate from the financial plan, by product and by year?
 - **Inventory Risk:** which products are at risk of stockout or expiry, considering lead time, safety stock, shelf life and storage cost?
 
+## Tech stack
+
+- **Database:** PostgreSQL
+- **SQL editor:** VS Code
+- **Data cleaning:** Python (pandas), Google Colab
+- **Charts:** Excel, Claude (AI-assisted)
+- **Version control:** GitHub
 ---
 
 ## Project structure
