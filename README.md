@@ -4,7 +4,22 @@ A SQL and Python data analysis project on a synthetic pharmaceutical company dat
 
 Built as a first portfolio project to demonstrate SQL skills (CTEs, CASE, aggregations, multi-table joins), data cleaning in Python (pandas, wide-to-long transformations), and analytical reasoning applied to a realistic business scenario.
 
-**Note on the dataset:** the data was downloaded from Kaggle and does not represent a real company — it is used purely for educational/portfolio purposes.
+## Note on the dataset
+
+The data used in this project comes from the Kaggle dataset
+[Warehouse Cost Optimization Pharmaceutical Company](https://www.kaggle.com/datasets/kacperjarosik1/warehouse-cost-optimization-pharmaceutical-company)
+by Kacper Jarosik, licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+It contains anonymized data from a real business case proposed by
+Fresenius Kabi Polska for the "Hack na Zdrowie" hackathon. It was downloaded
+in August 2026. The files were modified for this project (see "Changes made to the original data").
+
+Technical note: the original files distinguished 2023-2024 sales (train) from 2025 (test),
+a naming typical of datasets designed for forecasting exercises. In this project, all three years
+are treated as continuous historical data for a budget vs actual analysis, which does not involve forecasting.
+
+This is my first portfolio project, built to demonstrate SQL skills (CTEs, CASE, aggregations,
+multi-table handling) on a realistic business case.
 
 ---
 
