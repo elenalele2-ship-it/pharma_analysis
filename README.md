@@ -34,6 +34,14 @@ The original files were modified for this project, as required by the CC BY 4.0 
 
 No values were altered.
 
+## Business context
+
+The data comes from a manufacturer of medicinal products for the hospital segment, with a catalogue of 250 products. Sales planning relies on manual calculations: the annual financial plan is prepared by experts and is not systematically compared with actual sales. At the same time, the company has to control storage costs, avoid stockouts, and prevent waste from products that exceed their shelf life.
+
+This project answers two business questions with SQL:
+- **Budget vs Actual:** how far do actual sales deviate from the financial plan, by product and by year?
+- **Inventory Risk:** which products are at risk of stockout or expiry, considering lead time, safety stock, shelf life and storage cost?
+
 ---
 
 ## Project structure
