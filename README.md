@@ -1,6 +1,6 @@
 # Pharma Analysis — SQL & Data Cleaning Portfolio Project
 
-A SQL and Python data analysis project on a synthetic pharmaceutical company dataset, covering data modeling, budget vs actual analysis, and inventory risk analysis.
+A SQL and Python data analysis project anonymized real-world pharmaceutical dataset, covering data modeling, budget vs actual analysis, and inventory risk analysis.
 
 Built as a first portfolio project to demonstrate SQL skills (CTEs, CASE, aggregations, multi-table joins), data cleaning in Python (pandas, wide-to-long transformations), and analytical reasoning applied to a realistic business scenario.
 
@@ -20,6 +20,19 @@ are treated as continuous historical data for a budget vs actual analysis, which
 
 This is my first portfolio project, built to demonstrate SQL skills (CTEs, CASE, aggregations,
 multi-table handling) on a realistic business case.
+
+## Changes made to the original data
+
+The original files were modified for this project, as required by the CC BY 4.0 license:
+
+- **Wide → long format:** sales and inventory were converted from one column per month to one row per product per month (`ProductID, date, quantity`).
+- **`financial_plan` restructured:** converted from wide to long format (`ProductID, Year, PLN, units`) using `melt` and `pivot` in Python (Google Colab).
+- **Split by period:** data separated into 2023-2024 and 2025 files.
+- **Sales and inventory separated:** each measure stored in its own table.
+- **Normalization:** `Product_name` and `Price_PLN_per_unit` removed from the fact tables and kept only in `products_parameters`.
+- **Renamed columns and files:** e.g. `quantity_sales_2025` → `quantity_sales`; `sales_test_2025` → `sales_train_2025_long`.
+
+No values were altered.
 
 ---
 
