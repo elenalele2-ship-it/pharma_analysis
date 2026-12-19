@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharma warehouse sketchbook</title>
+<meta name="claude:search" content="An illustrated, hand-drawn summary of a SQL portfolio project on a pharmaceutical warehouse. Clickable doodles (shelf, truck, pill bottle, scale) lead to four findings on stockout risk, lead time, expiry and budget vs actual sales, 2023 to 2025. Also: data story, visual case study, portfolio page.">
+<link href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#17161c;--paper:#fff;--pink:#ffc2d1;--yel:#ffd23f;--red:#e4572e;--blue:#1f6fb2;--sky:#cfe8fb}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:19px/1.45 "Patrick Hand","Comic Sans MS",cursive;overflow-x:clip}
+h1,h2,.n{font-family:"Londrina Solid",Impact,sans-serif;font-weight:900;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,68px)}h2{font-size:clamp(32px,4.4vw,48px);max-width:21ch}
+p{margin:12px 0 0;max-width:60ch}a{color:inherit;text-underline-offset:3px}a:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.band{padding:clamp(40px,6vw,76px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);align-items:center}
+.box{border:3px solid var(--ink);border-radius:18px 24px 16px 26px/24px 16px 26px 18px;background:#fff;padding:clamp(14px,2.4vw,26px)}
+.cap{font-size:17px;margin-top:14px}svg{display:block;width:100%;height:auto;overflow:visible}
+.o{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="w"><feTurbulence baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg>
+
+<style>
+header{background:var(--pink);padding:clamp(28px,4vw,52px) max(5vw,16px) 0;position:relative;isolation:isolate}
+header::after{content:"";position:absolute;inset:auto 0 0;height:74px;background:var(--blue);border-top:4px solid var(--ink);z-index:-1}
+.scene{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.5vw,36px);margin-top:26px;padding-bottom:26px;align-items:end}
+.scene a{text-decoration:none;display:flex;flex-direction:column;gap:12px;transition:transform .2s}.scene a:hover{transform:translateY(-8px) rotate(-1deg)}
+.say{background:#fff;border:3px solid var(--ink);border-radius:26px 20px 28px 18px/20px 28px 18px 26px;padding:10px 14px 12px;position:relative;line-height:1.2}
+.say::after{content:"";position:absolute;left:38px;bottom:-12px;width:18px;height:18px;background:#fff;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) skew(8deg,8deg)}
+.say b{display:block;font:900 clamp(28px,3.2vw,40px)/1 "Londrina Solid",Impact,sans-serif}
+@media(max-width:760px){.scene{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}}
+</style>
+<header><div class="in">
+<h1>This warehouse looks fuller than it is</h1>
+<p>250 hospital products, three years of sales and stock, analysed in SQL. Pick an object to see what it hides.</p>
+<nav class="scene" aria-label="Findings">
+<a href="#stockout"><span class="say"><b>1 in 5</b>stock checks fall below the safety level</span>
+<svg viewBox="0 0 260 260" aria-hidden="true"><g filter="url(#w)">
+<path d="M22 20h216v12H22zM22 102h216v12H22zM22 186h216v12H22z" fill="#1f6fb2" class="o" style="fill:#fff"/><path class="o" d="M26 14v242M234 14v242"/>
+<path class="o" style="fill:#e4572e" d="M44 52h52v50H44z"/><path class="o" d="M44 68h52M70 52v16"/>
+<path class="o" style="fill:#ffd23f" d="M108 62h40v40h-40z"/><path class="o" d="M120 82h16M128 74v16"/>
+<path class="o" style="fill:#cfe8fb" d="M170 58h36v44h-36zM166 46h44v12h-44z"/><path class="o" d="M170 76h36"/>
+<path class="o" style="fill:#ffd23f" d="M42 140h62v46H42z"/><path class="o" d="M42 156h62"/>
+<path class="o" stroke-dasharray="8 10" d="M124 136h42v48h-42zM180 136h38v48h-38z"/>
+<path class="o" stroke-dasharray="8 10" d="M44 214h54v42H44z"/><path class="o" style="fill:#e4572e" d="M140 222h70v34h-70z"/><path class="o" d="M175 222v34"/>
+<path class="o" d="M112 206q8 8 18 6M118 200l10 4" stroke-width="3"/></g></svg></a>
+<a href="#leadtime"><span class="say"><b>174 of 250</b>products take longer to arrive than the buffer lasts</span>
+<svg viewBox="0 0 260 260" aria-hidden="true"><g filter="url(#w)">
+<path class="o" style="fill:#fff" d="M10 92h150v132H10z"/><path class="o" style="fill:#ffd23f" d="M160 130h48l38 44v50h-86z"/><path class="o" style="fill:#cfe8fb" d="M174 144h28l24 30h-52z"/>
+<path class="o" style="fill:#e4572e" d="M70 124h26v22h22v26H96v22H70v-22H48v-26h22z"/>
+<circle class="o" style="fill:#17161c" cx="54" cy="228" r="25"/><circle cx="54" cy="228" r="9" fill="#fff"/><circle class="o" style="fill:#17161c" cx="200" cy="228" r="25"/><circle cx="200" cy="228" r="9" fill="#fff"/>
+<path class="o" style="fill:#ffc2d1" d="M34 91q-12-2 6-10h78q16-4 16-26 2-12 13-11 13 2 11 18-2 29-30 29z"/><path class="o" d="M144 44l-4-18M154 46l8-16"/><circle cx="139" cy="23" r="4"/><circle cx="163" cy="27" r="4"/>
+<circle class="o" style="fill:#e4572e" cx="84" cy="52" r="33"/><path class="o" d="M84 52q8-8 12 2t-12 14q-20 0-18-20t24-18"/><path class="o" d="M147 66q5 3 9-1" stroke-width="3"/></g></svg></a>
+<a href="#expiry"><span class="say"><b>4 products</b>risk expiring on the shelf every single year</span>
+<svg viewBox="0 0 260 260" aria-hidden="true"><g filter="url(#w)">
+<path class="o" style="fill:#e4572e" d="M66 76h128q12 8 12 26v130q0 24-24 24H78q-24 0-24-24V102q0-18 12-26z"/><path class="o" style="fill:#fff" d="M60 24h140v46H60z"/><path class="o" d="M82 26v42M104 26v42M126 26v42M148 26v42M170 26v42"/>
+<path class="o" style="fill:#fff" d="M54 122h152v96H54z"/><circle cx="104" cy="156" r="6"/><circle cx="154" cy="156" r="6"/><path class="o" d="M92 138l16 4M166 138l-16 4M112 190q18-18 36 0"/>
+<path class="o" style="fill:#cfe8fb" d="M186 142q12 16 0 20-12-4 0-20z"/>
+<path class="o" d="M206 148q30 0 30-34M54 150q-30 10-28 44"/><circle class="o" style="fill:#ffd23f" cx="236" cy="96" r="21"/><path class="o" d="M236 84v13l9 5"/></g></svg></a>
+<a href="#budget"><span class="say"><b>+1.9M PLN</b>sold above plan over three years</span>
+<svg viewBox="0 0 260 260" aria-hidden="true"><g filter="url(#w)">
+<path class="o" style="fill:#ffd23f" d="M84 238h92l10 18H74z"/><path class="o" style="fill:#fff" d="M122 56h16v182h-16z"/><circle class="o" style="fill:#e4572e" cx="130" cy="46" r="14"/>
+<path class="o" style="fill:#fff" d="M40 34l182 46-3 13L37 47z"/>
+<path class="o" d="M42 48L14 112M42 48l30 64M218 88l-30 78M218 88l30 78" stroke-width="3"/>
+<path class="o" style="fill:#cfe8fb" d="M6 112h74q-6 28-37 28T6 112z"/><path class="o" style="fill:#cfe8fb" d="M180 166h74q-6 28-37 28t-37-28z"/>
+<path class="o" style="fill:#fff" d="M26 72h36v40H26z"/><path class="o" d="M33 84h22M33 94h22M33 104h12" stroke-width="3"/>
+<path class="o" style="fill:#ffd23f" d="M194 152h46v14h-46zM196 138h46v14h-46zM192 124h46v14h-46zM196 110h46v14h-46z"/></g></svg></a>
+</nav></div></header>
+
+<style>
+.yr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3px,.8vw,10px);margin-top:8px}
+.pill{height:92px;border:2.5px solid var(--ink);border-radius:99px;background:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.pill i{display:block;width:100%;background:var(--yel);border-top:2.5px solid var(--ink)}.pill.hi i{background:var(--red)}
+.yr span{text-align:center;font-size:16px;line-height:1.3}.yr small{display:block;font-size:13px}
+.yt{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px}.yt:first-child{margin-top:0}.yt b{font:900 26px "Londrina Solid",Impact,sans-serif}
+</style>
+<section class="band" id="stockout"><div class="in two"><div>
+<h2>Stockout risk never went away</h2>
+<p>About 21% of monthly stock checks sit below the safety level: 1,254 of 6,000 in 2023–2024 and 646 of 3,000 in 2025.</p>
+<p>June or July is the worst month each year, but the other months follow no steady pattern. P048 and P227 are among the most frequent cases in both periods.</p>
+</div><div class="box"><div id="pills"></div><p class="cap">Products below safety stock each month. A full capsule would be 100 of the 250 products. Red marks each year's peak.</p></div></div></section>
+
+<style>
+#leadtime{background:var(--yel)}
+#grid{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:clamp(2px,.4vw,5px)}#grid i{aspect-ratio:1;border:2px solid var(--ink);border-radius:20%;background:#fff}#grid .r{background:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px}.key span::before{content:"";display:inline-block;width:16px;height:16px;border:2px solid var(--ink);border-radius:4px;margin-right:8px;vertical-align:-2px;background:var(--c)}
+.pair{display:grid;gap:10px;margin-top:22px}.bar{display:flex;align-items:center;gap:10px}.bar i{height:34px;border:3px solid var(--ink);border-radius:4px 14px 10px 5px;background:var(--c);width:var(--w)}.bar b{font:900 28px/1 "Londrina Solid",Impact,sans-serif}
+</style>
+<section class="band" id="leadtime"><div class="in two"><div>
+<h2>The real problem is the reorder setting</h2>
+<p>For 174 products, the safety stock covers fewer months than a delivery takes. If sales hold steady, the buffer runs out before the truck arrives.</p>
+<p>That hides 1,290 monthly checks that look safe but could not last until the next delivery. Storing that stock cost about 176,000 PLN in three years.</p>
+</div><div class="box"><div id="grid" role="img" aria-label="250 products, 174 with lead time longer than safety stock"></div>
+<div class="key"><span style="--c:var(--red)">174: delivery takes longer than the buffer</span><span style="--c:#fff">76: buffer is long enough</span></div>
+<div class="pair"><div>Months when stock would not last one delivery time:</div><div class="bar"><i style="--c:var(--red);--w:74%"></i><b>41%</b><span>red</span></div><div class="bar"><i style="--c:#fff;--w:29.6%"></i><b>16%</b><span>white</span></div></div></div></div></section>
+
+<section class="band" id="expiry"><div class="in two"><div>
+<h2>Expiry is rare, and it moves around</h2>
+<p>Only 1.6% of checks in 2023–2024, and 1.4% in 2025, held more stock than could be sold within shelf life.</p>
+<p>Most products appear in one period and then vanish. Only P046, P127, P138 and P163 come back in 2023, 2024 and 2025.</p>
+</div><div class="box"><svg viewBox="0 0 520 300" role="img" aria-label="31 products at risk only in 2023–2024, 17 in both periods, 7 only in 2025">
+<g filter="url(#w)"><circle cx="205" cy="165" r="122" fill="#ffc2d1"/><circle cx="350" cy="165" r="92" fill="#cfe8fb"/><path d="M299.6 88A92 92 0 0 0 299.6 242A122 122 0 0 0 299.6 88" fill="#ffd23f"/><circle class="o" cx="205" cy="165" r="122"/><circle class="o" cx="350" cy="165" r="92"/></g>
+<g text-anchor="middle" font-family="Londrina Solid,Impact,sans-serif" font-weight="900" font-size="58"><text x="165" y="184">31</text><text x="293" y="184">17</text><text x="390" y="184">7</text></g>
+<g text-anchor="middle" font-family="Patrick Hand,cursive" font-size="22"><text x="165" y="212">gone by 2025</text><text x="293" y="212">both</text><text x="390" y="212">new</text><text x="130" y="28">2023–2024: 48</text><text x="410" y="50">2025: 24</text></g></svg>
+<p class="cap">Number of products with at least one month at expiry risk.</p></div></div></section>
+
+<style>
+#budget{background:var(--sky)}.row{margin-top:20px}.row:first-child{margin-top:0}.row>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;align-items:baseline}.row>div b{font:900 26px "Londrina Solid",Impact,sans-serif}
+.st{display:flex;gap:3px;margin-top:6px;height:48px}.st i{font-style:normal;border:3px solid var(--ink);border-radius:5px;display:grid;place-items:center;font-size:18px}.st .h{background:var(--blue);color:#fff}.st .l{background:var(--yel)}
+</style>
+<section class="band" id="budget"><div class="in two"><div>
+<h2>Sales beat the plan, but price tells the story</h2>
+<p>2023 and 2024 both sold about 14,000 units above plan, yet the extra money fell 11%. The surplus had shifted towards cheaper products.</p>
+<p>In 2025 the plan barely moved. Actual sales grew, and the surplus rose in both price groups.</p>
+</div><div class="box"><div id="stacks"></div><div class="key"><span style="--c:var(--blue)">Pricier half of products</span><span style="--c:var(--yel)">Cheaper half</span></div><p class="cap">Revenue above plan, in thousand PLN. Split at the median price, 31.49 PLN.</p></div></div>
+<style>
+.more{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,36px);margin:clamp(28px,4vw,48px) auto 0}.more h3{font:900 30px/1.05 "Londrina Solid",Impact,sans-serif;margin:0}@media(max-width:760px){.more{grid-template-columns:minmax(0,1fr)}}
+#sc{height:340px;margin-top:14px}#sc circle{stroke:var(--ink);stroke-width:1.5}#sc text{font:16px "Patrick Hand",cursive;fill:var(--ink)}#tip{min-height:1.5em;margin-top:8px;font-size:18px}
+</style>
+<div class="in more"><div class="box"><h3>Three in four products beat their plan in 2025</h3><div id="status" style="margin-top:18px"></div><div class="key"><span style="--c:var(--yel)">Over plan</span><span style="--c:var(--red)">Under plan</span></div><p class="cap">Products by revenue against plan. The 3, 1 and 2 products exactly on plan are not drawn.</p></div>
+<div class="box"><h3>Price makes a product look extreme</h3><p>In 2025, 19 of the 20 biggest gaps in PLN belong to pricier products. Counted in units, price and gap are unrelated.</p>
+<svg id="sc" role="img" aria-label="Scatter of price against units above or below plan for 250 products in 2025. No visible relationship."></svg><div id="tip">Tap a dot to see the product.</div>
+<div class="key"><span style="--c:var(--red)">Top 10 and bottom 10 by PLN gap</span><span style="--c:#fff">All other products</span></div></div></div></section>
+
+<style>
+#todo{background:var(--ink);color:#fff}.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:30px}
+.notes div{color:var(--ink);padding:24px 22px 28px;border-radius:3px 3px 30px 3px}.notes div:nth-child(1){background:var(--red);color:#fff;transform:rotate(-1.4deg)}.notes div:nth-child(2){background:var(--yel);transform:rotate(1deg)}.notes div:nth-child(3){background:var(--pink);transform:rotate(-.6deg)}
+.notes b{font:900 29px/1.05 "Londrina Solid",Impact,sans-serif}.notes div:first-child{font-size:20px}@media(max-width:760px){.notes{grid-template-columns:minmax(0,1fr)}}
+footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}footer b{font:900 26px "Londrina Solid",Impact,sans-serif}@media(max-width:760px){footer{grid-template-columns:minmax(0,1fr)}}
+.go{display:inline-block;margin-top:16px;padding:12px 22px;background:var(--yel);border:3px solid var(--ink);border-radius:20px 14px 22px 12px;text-decoration:none;font-size:21px}
+</style>
+<section class="band" id="todo"><div class="in"><h2>What I would do next</h2><div class="notes">
+<div><b>Fix the reorder settings</b><p>Review safety stock for the 174 products whose delivery outlasts their buffer. Start with the widest gaps, such as P163 and P038.</p></div>
+<div><b>Check expiry monthly</b><p>The products change, so a one-off fix will not help. Watch the four repeat cases first.</p></div>
+<div><b>Rank outliers in units</b><p>A high price inflates any gap in PLN. Units show where demand really missed the plan.</p></div></div></div></section>
+
+<section class="band"><footer class="in"><div><b>How it was made</b><p>Data cleaned in Python, then analysed in PostgreSQL with joins, CTEs, CASE and UNION ALL.</p><a class="go" href="https://github.com/elenalele2-ship-it/pharma_analysis">See the queries on GitHub</a></div>
+<div><b>About the data</b><p>Anonymised, from <a href="https://www.kaggle.com/datasets/kacperjarosik1/warehouse-cost-optimization-pharmaceutical-company">Warehouse Cost Optimization Pharmaceutical Company</a> by Kacper Jarosik, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, restructured for this project. Each check compares a product's stock with that same month's sales. The data shows where risk sits, not why it happens.</p></div></footer></section>
+
+<script>{
+const $=i=>document.getElementById(i),M='JFMAMJJASOND';
+const risk={2023:[6,33,63,69,73,74,41,44,42,54,51,36],2024:[47,70,67,35,38,68,83,48,40,60,68,44],2025:[36,37,62,48,66,74,61,42,51,59,64,46]};
+$('pills').innerHTML=Object.entries(risk).map(([y,a])=>{const x=Math.max(...a);return `<div class="yt"><b>${y}</b><span>${a.reduce((s,v)=>s+v)} checks at risk</span></div><div class="yr">${a.map((v,i)=>`<span><div class="pill${v==x?' hi':''}"><i style="height:${v}%"></i></div>${v}<small>${M[i]}</small></span>`).join('')}</div>`}).join('');
+$('grid').innerHTML=Array.from({length:250},(_,i)=>`<i${i<174?' class="r"':''}></i>`).join('');
+$('stacks').innerHTML=[[2023,491,129,620,'14,079'],[2024,392,158,549,'14,319'],[2025,521,212,733,'21,182']].map(([y,h,l,t,u])=>`<div class="row"><div><b>${y}: +${t}k</b><span>${u} units above plan</span></div><div class="st"><i class="h" style="width:${h/7.33}%">${h}</i><i class="l" style="width:${l/7.33}%">${l}</i></div></div>`).join('');
+
+$('status').innerHTML=[[2023,164,83],[2024,173,76],[2025,187,61]].map(([y,o,u])=>`<div class="row"><div><b>${y}</b></div><div class="st"><i class="l" style="width:${o/2.5}%">${o}</i><i style="background:var(--red);width:${u/2.5}%">${u}</i></div></div>`).join('');
+// 2025: product, price (PLN), units vs plan, revenue vs plan (thousand PLN)
+const pts=[["P001",20.62,107,2.2],["P002",10.03,64,0.6],["P003",36.01,18,0.6],["P004",28.22,-82,-2.3],["P005",84.54,44,3.7],["P006",35.65,128,4.6],["P007",15.3,-83,-1.3],["P008",8.61,373,3.2],["P009",45.15,247,11.2],["P010",22.46,-210,-4.7],["P011",26.96,115,3.1],["P012",18.06,0,0.0],["P013",8.0,489,3.9],["P014",56.33,29,1.6],["P015",40.95,94,3.8],["P016",33.66,-79,-2.7],["P017",46.9,9,0.4],["P018",11.2,1,0.0],["P019",124.79,13,1.6],["P020",22.44,523,11.7],["P021",37.33,64,2.4],["P022",49.88,81,4.0],["P023",8.0,-9,-0.1],["P024",100.14,124,12.4],["P025",29.73,165,4.9],["P026",8.0,183,1.5],["P027",21.74,60,1.3],["P028",220.81,-27,-6.0],["P029",23.83,88,2.1],["P030",9.8,-103,-1.0],["P031",25.19,-51,-1.3],["P032",38.05,31,1.2],["P033",17.9,263,4.7],["P034",18.13,600,10.9],["P035",69.12,91,6.3],["P036",53.26,-12,-0.6],["P037",28.38,-451,-12.8],["P038",27.06,-63,-1.7],["P039",31.81,-162,-5.2],["P040",20.59,123,2.5],["P041",28.29,-54,-1.5],["P042",31.58,27,0.9],["P043",86.28,330,28.5],["P044",11.88,258,3.1],["P045",57.69,43,2.5],["P046",99.94,172,17.2],["P047",14.99,500,7.5],["P048",32.77,192,6.3],["P049",34.43,37,1.3],["P050",25.24,90,2.3],["P051",19.91,125,2.5],["P052",13.47,-29,-0.4],["P053",8.0,43,0.3],["P054",43.84,166,7.3],["P055",8.0,59,0.5],["P056",41.77,415,17.3],["P057",56.61,59,3.3],["P058",13.14,-133,-1.7],["P059",43.47,24,1.0],["P060",48.73,59,2.9],["P061",48.77,-40,-2.0],["P062",20.42,-17,-0.3],["P063",37.07,133,4.9],["P064",33.18,-36,-1.2],["P065",15.55,55,0.9],["P066",19.2,41,0.8],["P067",46.38,469,21.8],["P068",19.01,12,0.2],["P069",39.96,-142,-5.7],["P070",30.6,30,0.9],["P071",23.91,286,6.8],["P072",31.06,233,7.2],["P073",36.81,-66,-2.4],["P074",30.09,152,4.6],["P075",32.7,134,4.4],["P076",47.9,36,1.7],["P077",25.21,59,1.5],["P078",33.5,61,2.0],["P079",24.74,109,2.7],["P080",38.93,-118,-4.6],["P081",26.21,-4,-0.1],["P082",49.01,0,0.0],["P083",65.91,59,3.9],["P084",10.08,577,5.8],["P085",81.85,337,27.6],["P086",69.72,50,3.5],["P087",15.98,171,2.7],["P088",172.87,-14,-2.4],["P089",34.15,43,1.5],["P090",42.46,5,0.2],["P091",102.78,79,8.1],["P092",17.87,261,4.7],["P093",12.47,-22,-0.3],["P094",22.38,130,2.9],["P095",32.62,-199,-6.5],["P096",38.43,101,3.9],["P097",48.53,47,2.3],["P098",102.33,-56,-5.7],["P099",15.98,153,2.4],["P100",11.51,228,2.6],["P101",36.24,16,0.6],["P102",28.03,64,1.8],["P103",27.06,231,6.3],["P104",10.26,403,4.1],["P105",47.29,66,3.1],["P106",46.67,164,7.7],["P107",23.06,89,2.1],["P108",219.16,116,25.4],["P109",11.73,7,0.1],["P110",61.43,49,3.0],["P111",18.5,355,6.6],["P112",15.02,99,1.5],["P113",11.86,-4,-0.0],["P114",61.88,171,10.6],["P115",18.09,-7,-0.1],["P116",19.85,195,3.9],["P117",21.08,118,2.5],["P118",39.37,16,0.6],["P119",69.08,-56,-3.9],["P120",37.32,113,4.2],["P121",74.96,3,0.2],["P122",80.9,50,4.0],["P123",21.35,99,2.1],["P124",37.74,-216,-8.2],["P125",57.87,174,10.1],["P126",52.08,114,5.9],["P127",32.67,429,14.0],["P128",97.54,300,29.3],["P129",25.31,267,6.8],["P130",25.75,36,0.9],["P131",39.79,126,5.0],["P132",26.88,43,1.2],["P133",14.39,141,2.0],["P134",69.17,-120,-8.3],["P135",31.43,326,10.2],["P136",63.74,-33,-2.1],["P137",75.31,144,10.8],["P138",12.48,266,3.3],["P139",47.27,9,0.4],["P140",21.76,59,1.3],["P141",38.03,38,1.4],["P142",49.97,265,13.2],["P143",18.38,81,1.5],["P144",15.16,142,2.2],["P145",31.54,110,3.5],["P146",24.9,62,1.5],["P147",21.43,46,1.0],["P148",40.31,137,5.5],["P149",28.02,-95,-2.7],["P150",45.05,-69,-3.1],["P151",50.66,142,7.2],["P152",18.83,6,0.1],["P153",21.22,256,5.4],["P154",39.41,120,4.7],["P155",37.37,-119,-4.4],["P156",35.48,60,2.1],["P157",92.08,-171,-15.7],["P158",96.62,206,19.9],["P159",9.17,36,0.3],["P160",32.23,11,0.4],["P161",26.27,35,0.9],["P162",14.98,197,3.0],["P163",9.42,-78,-0.7],["P164",8.0,106,0.8],["P165",24.66,17,0.4],["P166",21.54,-117,-2.5],["P167",35.47,-221,-7.8],["P168",24.07,226,5.4],["P169",52.32,-70,-3.7],["P170",68.49,92,6.3],["P171",17.64,101,1.8],["P172",19.62,244,4.8],["P173",78.32,330,25.8],["P174",15.62,261,4.1],["P175",104.65,96,10.0],["P176",136.5,18,2.5],["P177",22.85,590,13.5],["P178",31.88,264,8.4],["P179",39.75,87,3.5],["P180",11.64,42,0.5],["P181",135.85,96,13.0],["P182",8.0,235,1.9],["P183",28.32,48,1.4],["P184",22.45,320,7.2],["P185",130.77,122,16.0],["P186",31.3,-27,-0.8],["P187",9.98,163,1.6],["P188",43.42,516,22.4],["P189",36.91,367,13.5],["P190",76.98,97,7.5],["P191",8.0,195,1.6],["P192",61.3,248,15.2],["P193",65.44,116,7.6],["P194",17.85,110,2.0],["P195",14.56,22,0.3],["P196",17.89,95,1.7],["P197",64.93,-4,-0.3],["P198",53.21,6,0.3],["P199",20.26,272,5.5],["P200",56.16,-60,-3.4],["P201",75.92,-119,-9.0],["P202",22.96,38,0.9],["P203",70.08,-234,-16.4],["P204",21.29,34,0.7],["P205",22.04,-196,-4.3],["P206",26.03,34,0.9],["P207",35.87,216,7.7],["P208",8.0,209,1.7],["P209",12.96,63,0.8],["P210",8.0,115,0.9],["P211",45.97,99,4.6],["P212",73.66,13,1.0],["P213",85.2,-97,-8.3],["P214",8.0,34,0.3],["P215",29.65,16,0.5],["P216",11.72,194,2.3],["P217",10.34,-20,-0.2],["P218",18.54,-51,-0.9],["P219",10.74,312,3.4],["P220",132.12,87,11.5],["P221",9.37,-67,-0.6],["P222",13.51,-90,-1.2],["P223",24.88,45,1.1],["P224",29.49,32,0.9],["P225",28.87,-60,-1.7],["P226",11.58,6,0.1],["P227",33.89,130,4.4],["P228",34.71,253,8.8],["P229",48.03,76,3.7],["P230",24.74,40,1.0],["P231",57.74,65,3.8],["P232",9.62,300,2.9],["P233",75.42,40,3.0],["P234",53.58,-27,-1.4],["P235",36.09,161,5.8],["P236",40.13,27,1.1],["P237",58.81,-207,-12.2],["P238",53.6,-205,-11.0],["P239",12.94,-53,-0.7],["P240",65.05,-38,-2.5],["P241",33.44,46,1.5],["P242",67.87,719,48.8],["P243",38.31,131,5.0],["P244",13.56,48,0.7],["P245",12.49,-15,-0.2],["P246",39.17,-49,-1.9],["P247",64.26,30,1.9],["P248",9.28,-289,-2.7],["P249",21.93,-36,-0.8],["P250",62.75,64,4.0]];
+const ord=[...pts].sort((a,b)=>a[3]-b[3]),ext=new Set([...ord.slice(0,10),...ord.slice(-10)]),sg=v=>(v>0?'+':'')+v;
+const draw=()=>{const s=$('sc'),W=s.clientWidth,H=340,x=p=>44+(W-58)*Math.log(p/7.5)/Math.log(230/7.5),y=g=>14+(H-64)*(760-g)/1260;
+s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+s.innerHTML=[600,300,0,-300].map(g=>`<line x1="44" x2="${W-6}" y1="${y(g)}" y2="${y(g)}" stroke="#17161c" stroke-width="${g?1:3}" opacity="${g?.18:1}"/><text x="36" y="${y(g)+5}" text-anchor="end">${sg(g)}</text>`).join('')+[10,30,100,200].map(p=>`<text x="${x(p)}" y="${H-26}" text-anchor="middle">${p}</text>`).join('')+`<text x="${W-6}" y="${H-5}" text-anchor="end">Price per unit, PLN (log scale)</text><text x="50" y="16">Units above plan</text><text x="50" y="${H-50}">Below</text>`
++[...pts].sort((a,b)=>ext.has(a)-ext.has(b)).map(p=>`<circle cx="${x(p[1])}" cy="${y(p[2])}" r="${ext.has(p)?6.5:4.5}" fill="${ext.has(p)?'#e4572e':'#fff'}"/>`).join('')+`<text x="${x(67.87)+11}" y="${y(719)+5}">P242</text>`};
+const ro=new ResizeObserver(draw);ro.observe($('sc'));
+const pick=e=>{const b=$('sc').getBoundingClientRect(),W=b.width,X=e.clientX-b.left,Y=e.clientY-b.top;let m=900,h;for(const p of pts){const dx=44+(W-58)*Math.log(p[1]/7.5)/Math.log(230/7.5)-X,dy=14+276*(760-p[2])/1260-Y,d=dx*dx+dy*dy;if(d<m){m=d;h=p}}if(h)$('tip').textContent=`${h[0]}: ${h[1]} PLN each, ${sg(h[2])} units, ${sg(h[3])}k PLN against plan`};
+$('sc').addEventListener('pointermove',pick);$('sc').addEventListener('pointerdown',pick);
+}</script></body></html>
