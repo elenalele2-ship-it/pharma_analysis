@@ -4,6 +4,8 @@
 
 **[Open the interactive summary](https://elenalele2-ship-it.github.io/pharma_analysis/)**
 
+*SQL queries and analysis by me, with Claude as a mentor and reviewer. Visual page made with Claude.*
+
 A SQL and Python data analysis project anonymized real-world pharmaceutical dataset, covering data modeling, budget vs actual analysis, and inventory risk analysis.
 
 Built as a first portfolio project to demonstrate SQL skills (CTEs, CASE, aggregations, multi-table joins), data cleaning in Python (pandas, wide-to-long transformations), and analytical reasoning applied to a realistic business scenario.
